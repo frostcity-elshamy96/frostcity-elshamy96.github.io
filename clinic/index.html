@@ -169,9 +169,20 @@ function renderSvcs(){
    <div class="ic">${ico(s.ic,19)}</div><div class="t"><b>${s.n}</b><i>${s.d}</i></div><div class="p num">${s.p} ج.م</div></div>`).join('');
  document.querySelectorAll('.svc').forEach(e=>e.onclick=()=>{svc=e.dataset.s;renderSvcs();renderCta();});
 }
+function freeCount(key){
+ const busy=busySet(key);
+ const now=new Date();const isToday=key===iso(now);
+ const nowHM=pad(now.getHours())+':'+pad(now.getMinutes());
+ return TIMES.filter(t=>!busy.has(t)&&(!isToday||t>nowHM)).length;
+}
+function firstOpenDay(){
+ const list=daysList();
+ for(const x of list){if(x.dow===5)continue;if(freeCount(x.key)>0)return x.key;}
+ return list[0].key;
+}
 function renderDays(){
  const list=daysList();
- if(!day){const first=list.find(x=>x.dow!==5);day=first?first.key:list[0].key;}
+ if(!day)day=firstOpenDay();
  document.getElementById('days').innerHTML=list.map(x=>{
    const off=x.dow===5;
    return `<div class="day ${x.key===day?'on':''} ${off?'off':''}" data-d="${x.key}">
