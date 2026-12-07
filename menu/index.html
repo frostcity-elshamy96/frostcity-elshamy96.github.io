@@ -86,6 +86,12 @@ button{font-family:inherit}
 .wa{width:100%;border:0;border-radius:14px;background:#25d366;color:#08331a;padding:15px;font-weight:900;font-size:15px;cursor:pointer}
 .empty{text-align:center;color:var(--muted);font-size:13px;padding:26px 0}
 .hint{text-align:center;font-size:11.5px;color:var(--muted);padding:10px 14px 0}
+.chip.demo{background:#fff2cf;border-color:#f0d9a8;color:#5e3c00;font-weight:900}
+.demoNote{display:flex;gap:9px;background:#fff7e6;border:1px solid #f0d9a8;color:#7a5200;border-radius:14px;padding:10px 12px;margin:2px 0 10px;font-size:12px;font-weight:700;line-height:1.55}
+.demoNote b{display:block;font-size:12.5px;font-weight:900;color:#6b4700}
+.demoNote .di{flex:0 0 20px;height:20px;border-radius:6px;background:#f2d79a;display:grid;place-items:center;font-weight:900;font-size:12px;color:#6b4700}
+.demoStrip{display:flex;align-items:center;gap:7px;background:#fff7e6;border:1px solid #f0d9a8;color:#7a5200;border-radius:12px;padding:8px 11px;margin:0 14px 8px;font-size:11.8px;font-weight:800}
+.demoStrip svg{width:15px;height:15px}
 </style>
 </head>
 <body>
@@ -95,6 +101,7 @@ button{font-family:inherit}
     <div><h1>كشري وسندوتشات عم صابر</h1><p>المنصورة · شارع الجيش · من 11ص لـ 2ص</p></div>
   </div>
   <div class="meta">
+    <span class="chip demo">نموذج تجريبي</span>
     <span class="chip"><i class="live"></i> مفتوح دلوقتي</span>
     <span class="chip"><span data-ico="scooter" data-s="14"></span> توصيل المنصورة 15 ج.م</span>
     <span class="chip"><span data-ico="star" data-s="14"></span> 4.7 من 320 تقييم</span>
@@ -108,9 +115,10 @@ button{font-family:inherit}
   </div>
 </div>
 
+<div class="demoStrip"><span data-ico="warn" data-s="15"></span> نموذج تجريبي — المطعم والأسعار وهمية، والطلب مش بيوصل لمطعم حقيقي</div>
 <div class="cats" id="cats"></div>
 <div class="list" id="list"></div>
-<p class="hint">الأسعار بالجنيه المصري · الطلب بيوصلك على واتساب المطعم</p>
+<p class="hint">الأسعار بالجنيه المصري · في النسخة الحقيقية الطلب بيوصل واتساب المطعم</p>
 
 <div class="cartbar" id="cartbar">
   <div class="cnt num" id="ccount">0</div>
@@ -120,10 +128,11 @@ button{font-family:inherit}
 
 <div class="sheet" id="detail"><div class="bg" data-close></div><div class="panel" id="detailPanel"></div></div>
 <div class="sheet" id="cart"><div class="bg" data-close></div><div class="panel"><div class="pad">
-  <h2>طلبك</h2>
+  <h2>طلبك <span style="font-size:11px;font-weight:800;background:#fff2cf;color:#6b4700;border-radius:999px;padding:2px 9px">نموذج تجريبي</span></h2>
   <div id="cartItems"></div>
   <div class="total"><span>الإجمالي</span><span class="num" id="cartTotal">0 ج.م</span></div>
   <textarea class="note" id="cartNote" rows="2" placeholder="ملاحظات: بدون شطة، عنوان التوصيل، اسمك…"></textarea>
+  <p class="demoNote" style="margin-top:2px"><span class="di">!</span><div><b>الطلب مش بيوصل لمطعم</b>ده نموذج للعرض بس، ورقم الواتساب وهمي. في النسخة الحقيقية الرسالة بتروح على واتساب المطعم نفسه.</div></p>
   <button class="wa" id="sendWa"><span data-ico="chat" data-s="18"></span> إرسال الطلب على واتساب</button>
   <p class="hint">هيفتح واتساب برسالة فيها أصنافك وأسعارها — تبعتّها بضغطة.</p>
 </div></div></div>

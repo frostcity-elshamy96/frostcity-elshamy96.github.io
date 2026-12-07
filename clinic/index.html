@@ -88,6 +88,11 @@ input:focus{border-color:var(--brand);background:#fff}
 .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(10px);background:#12262b;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;opacity:0;transition:.25s;z-index:60}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .hint{text-align:center;font-size:11.5px;color:var(--muted);padding:4px 0 10px}
+.demoNote{display:flex;gap:9px;background:#fff7e6;border:1px solid #f0d9a8;color:#7a5200;border-radius:16px;padding:11px 13px;margin-bottom:12px;font-size:12.3px;font-weight:700;line-height:1.55;box-shadow:0 4px 14px rgba(122,82,0,.06)}
+.demoNote b{display:block;font-size:12.8px;font-weight:900;color:#6b4700}
+.demoNote .di{flex:0 0 22px;height:22px;border-radius:7px;background:#f2d79a;display:grid;place-items:center;font-weight:900;font-size:12px;color:#6b4700}
+.chip.demo{background:#fff2cf;border-color:#f0d9a8;color:#6b4700;font-weight:900}
+.demoMini{background:#fff7e6;border:1px dashed #e6c98d;color:#7a5200;border-radius:12px;padding:9px 11px;font-size:11.8px;font-weight:700;line-height:1.55;margin:2px 0 4px}
 </style>
 </head>
 <body>
@@ -96,11 +101,12 @@ input:focus{border-color:var(--brand);background:#fff}
     <img src="img/doctor.jpg" alt="د. سارة منصور">
     <div>
       <h1>د. سارة منصور</h1>
-      <p>أخصائية جلدية وتجميل · المنصورة</p>
+      <p>أخصائية جلدية وتجميل · المنصورة · <b style="color:#fff">بيانات تجريبية</b></p>
       <span class="rate"><span data-ico="star" data-s="12"></span> 4.9 · 214 تقييم</span>
     </div>
   </div>
   <div class="meta">
+    <span class="chip demo">نموذج تجريبي</span>
     <span class="chip"><span data-ico="clock" data-s="14"></span> السبت–الخميس 10ص–9م</span>
     <span class="chip"><span data-ico="pin" data-s="14"></span> شارع الجيش، المنصورة</span>
     <span class="chip"><span data-ico="card" data-s="14"></span> كشف 150 ج.م</span>
@@ -108,6 +114,7 @@ input:focus{border-color:var(--brand);background:#fff}
 </div>
 
 <div class="body">
+  <div class="demoNote"><span class="di">!</span><div><b>نموذج تجريبي — مش عيادة حقيقية</b>اسم الدكتور والعنوان والأرقام والمواعيد كلها بيانات وهمية للعرض. الحجز بيتحفظ على جهازك بس ومحدش بيستقبله.</div></div>
   <div class="card">
     <h2>اختار الخدمة <small>الأسعار بالجنيه</small></h2>
     <div id="svcs"></div>
@@ -124,7 +131,7 @@ input:focus{border-color:var(--brand);background:#fff}
     <h2>حجوزاتي <small id="bkCount"></small></h2>
     <div id="bks"></div>
   </div>
-  <p class="hint">الحجز محفوظ على جهازك · العيادة: 050 000 0000</p>
+  <p class="hint">نموذج تجريبي · رقم العيادة وهمي · الحجز محفوظ على جهازك بس</p>
 </div>
 
 <div class="sheet" id="sheet"><div class="bg" data-close></div><div class="panel" id="panel"></div></div>
@@ -245,6 +252,7 @@ document.getElementById('confirmBtn').onclick=()=>{
   </div>
   <label class="f">اسمك</label><input type="text" id="nm" placeholder="مثال: أحمد محمود">
   <label class="f">رقم الموبايل</label><input type="tel" id="ph" placeholder="01xxxxxxxxx" inputmode="tel">
+  <p class="demoMini">نموذج تجريبي — الحجز ده محفوظ على جهازك ومش بيوصل لأي عيادة. في النسخة الحقيقية بيتوصل بواتساب العيادة أو نظامها.</p>
   <button class="cta" id="doBook">تأكيد الحجز</button>`;
  document.querySelectorAll('#panel [data-close]').forEach(e=>e.onclick=closeSheet);
  document.getElementById('sheet').classList.add('on');
