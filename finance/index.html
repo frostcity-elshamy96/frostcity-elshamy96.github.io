@@ -299,7 +299,7 @@ const sheet=document.getElementById('sheet');
 let tType='out';
 function fillSelects(){
  document.getElementById('fCat').innerHTML=CATS.filter(c=>tType==='out'?c.limit>0:c.id==='income').map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
- document.getElementById('fAcc').innerHTML=S.accs.map(a=>`<option value="${a.id}">${a.icon} ${a.name}</option>`).join('');
+ document.getElementById('fAcc').innerHTML=S.accs.map(a=>`<option value="${a.id}">${a.name}</option>`).join('');
 }
 function openSheet(){document.getElementById('fAmt').value='';document.getElementById('fNote').value='';document.getElementById('fDate').value=todayISO();fillSelects();sheet.classList.add('on');setTimeout(()=>document.getElementById('fAmt').focus(),150);}
 document.getElementById('fab').onclick=openSheet;
